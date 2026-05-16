@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ความรู้สึกของเธอ</title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #ffe0ec;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: sans-serif;
+    }
+
+    .box {
+      background: white;
+      padding: 35px;
+      border-radius: 25px;
+      text-align: center;
+      width: 90%;
+      max-width: 500px;
+    }
+
+    h1 {
+      color: #ff4f9a;
+    }
+
+    textarea {
+      width: 100%;
+      height: 150px;
+      padding: 15px;
+      border-radius: 15px;
+      border: 1px solid #ffb6d0;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+
+    button {
+      margin-top: 15px;
+      background: #ff4f9a;
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #result {
+      margin-top: 20px;
+      color: #ff4f9a;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <h1>เขียนความรู้สึกให้มอสหน่อย 💗</h1>
+
+    <textarea id="feeling" placeholder="พิมพ์ตรงนี้ได้เลยนะค้าบ คุณพิม..."></textarea>
+
+    <button onclick="sendFeeling()">ส่งความรู้สึก 💌</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+   const scriptURL = "https://script.google.com/macros/s/AKfycbzrgKhCJb8qPqzuX9LwY54sZtXUmUaI4svRlstb1QvNeHlsMBIjsOUacwz-QkcMzoDBVA/exec";
+    function sendFeeling() {
+      let text = document.getElementById("feeling").value;
+
+      if (text.trim() === "") {
+        document.getElementById("result").innerHTML =
+          "เขียนให้เราหน่อยน้าาค้าบ คุณพิม 🥺";
+        return;
+      }
+
+      document.getElementById("result").innerHTML =
+        "กำลังส่งความรู้สึก... 💌";
+
+      fetch(scriptURL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: new URLSearchParams({
+          message: text
+        })
+      })
+      .then(() => {
+        document.getElementById("result").innerHTML =
+          "ส่งแล้วนะ เราจะเก็บความรู้สึกนี้ไว้อย่างดี 💖";
+
+        document.getElementById("feeling").value = "";
+      })
+      .catch(() => {
+        document.getElementById("result").innerHTML =
+          "ส่งไม่สำเร็จ ลองใหม่อีกทีนะ 🥺";
+      });
+    }
+  </script>
+
+</body>
+</html>

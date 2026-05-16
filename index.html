@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1 เดือนกว่าแล้วนะ</title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #fff1f6;
+      font-family: "Prompt", sans-serif;
+      padding: 30px;
+      color: #4a4a4a;
+    }
+
+    .page {
+      max-width: 900px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 30px;
+      align-items: center;
+      min-height: 90vh;
+    }
+
+    .left {
+      text-align: center;
+    }
+
+    .envelope {
+      font-size: 120px;
+      animation: float 2s infinite ease-in-out;
+    }
+
+    .left h1 {
+      color: #e64980;
+      font-size: 42px;
+      margin: 10px 0;
+    }
+
+    .left p {
+      font-size: 18px;
+      color: #777;
+    }
+
+    .letter {
+      background: #fff;
+      padding: 38px;
+      border-radius: 8px;
+      box-shadow: 12px 12px 0 #ffd1df;
+      border: 2px solid #ffd6e3;
+      position: relative;
+    }
+
+    .letter::before {
+      content: "";
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      right: 18px;
+      height: 2px;
+      background: repeating-linear-gradient(
+        to right,
+        #ffc2d6 0,
+        #ffc2d6 10px,
+        transparent 10px,
+        transparent 18px
+      );
+    }
+
+    h2 {
+      color: #d6336c;
+      margin-top: 20px;
+      font-size: 30px;
+    }
+
+    p {
+      font-size: 17px;
+      line-height: 1.9;
+    }
+
+    .timeline {
+      margin: 25px 0;
+      border-left: 3px solid #ff8fbd;
+      padding-left: 20px;
+    }
+
+    .item {
+      margin-bottom: 18px;
+    }
+
+    .item b {
+      color: #e64980;
+    }
+
+    button {
+      background: #e64980;
+      color: white;
+      border: none;
+      padding: 15px 32px;
+      border-radius: 12px;
+      font-size: 17px;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(230, 73, 128, 0.25);
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-12px);
+      }
+    }
+
+    @media (max-width: 750px) {
+      .page {
+        grid-template-columns: 1fr;
+      }
+
+      .left h1 {
+        font-size: 32px;
+      }
+
+      .envelope {
+        font-size: 90px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="page">
+
+    <div class="left">
+      <div class="envelope">💌</div>
+      <h1>1 เดือนที่ผ่านมา</h1>
+
+    </div>
+
+    <div class="letter">
+      <h2>ถึงคุณพิมครับ</h2>
+
+      <p>
+        ตั้งแต่วันนั้นถึงวันนี้ก็ผ่านมา 1 เดือนกว่าๆแล้ว
+        ตั้งแต่วันที่ได้คุยกับคุณพิมมากันมา รู้สึกดีจริงๆที่ได้คุยกัน สบายใจสุดๆ  
+      </p>
+
+      <div class="timeline">
+        <div class="item">
+          <b>วันแรก ๆ</b><br>
+          พอได้คุยกันแล้วรู้สึกคุณพิมเป็นคนที่น่ารักสุดๆ และเป็นคนที่เก่งมากๆ 
+        </div>
+
+        <div class="item">
+          <b>หลังจากนั้น</b><br>
+          ผมอยากจะให้กำลังใจคุณพิมในทุกๆวันไปเลยยย
+        </div>
+
+        <div class="item">
+          <b>แต่ผมก็ไม่ค่อยรู้ว่าคุณพิมรู้สึกยังไงบ้าง</b><br>
+        </div>
+      </div>
+
+      <button onclick="window.location.href='feeling.html'">
+  อยากฟังความรู้สึกของคุณพิมบ้าง 💗
+      </button>
+    </div>
+
+  </div>
+
+</body>
+</html>
